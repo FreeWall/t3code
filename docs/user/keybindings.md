@@ -126,8 +126,9 @@ Combine keys with `!` for not, `&&` for and, `||` for or, and parentheses:
 `chat.find` searches conversation messages and proposed plans in the active thread. Entering a
 query searches the entire thread, including older messages. Thread search requires server support;
 update an older server to enable it. Select **Retry** if a search fails. It defaults to
-`mod+f` outside terminals and previews. Press **Enter** or **Shift+Enter** to move between matches,
-and **Escape** to close find.
+`mod+f` outside terminals and previews. Press **Enter** or **Shift+Enter** in the find field to move
+between matches, and **Escape** to close find. While find is open, `chat.findNext` (`mod+g`) and
+`chat.findPrevious` (`mod+shift+g`) move between matches outside terminals and previews.
 
 ## Precedence
 

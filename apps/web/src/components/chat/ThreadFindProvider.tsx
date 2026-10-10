@@ -12,7 +12,10 @@ import { ThreadFindBar } from "./ThreadFindBar";
 import { ChatCanvas } from "./ChatCanvas";
 
 type Find = ReturnType<typeof useThreadFind>;
-export type ThreadFindControls = Pick<Find, "open" | "close">;
+export type ThreadFindControls = Pick<Find, "open" | "close"> & {
+  next: () => void;
+  previous: () => void;
+};
 export const ThreadFindTimelineContext = createContext<Find["timelineProps"] | null>(null);
 const ThreadFindBarContext = createContext<Find["barProps"] | null>(null);
 
@@ -45,10 +48,12 @@ export function ThreadFindProvider({
   children: ReactNode;
 }) {
   const find = useThreadFind(options);
-  useImperativeHandle(controlsRef, () => ({ open: find.open, close: find.close }), [
-    find.open,
-    find.close,
-  ]);
+  useImperativeHandle(controlsRef, () => ({
+    open: find.open,
+    close: find.close,
+    next: find.barProps.onNext,
+    previous: find.barProps.onPrevious,
+  }));
   useEffect(() => onOpenChange(find.isOpen), [find.isOpen, onOpenChange]);
   return (
     <ThreadFindBarContext value={find.barProps}>

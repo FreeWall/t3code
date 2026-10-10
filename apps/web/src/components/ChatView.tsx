@@ -8029,7 +8029,10 @@ export default function ChatView(props: ChatViewProps) {
       if (event.defaultPrevented && terminalFocusOwner === null) {
         return;
       }
-      const shortcutContext = getShortcutContext(event.target);
+      const shortcutContext = {
+        ...getShortcutContext(event.target),
+        threadFindOpen: isThreadFindActive,
+      };
 
       if (
         !shortcutContext.terminalFocus &&
@@ -8114,6 +8117,15 @@ export default function ChatView(props: ChatViewProps) {
         event.preventDefault();
         event.stopPropagation();
         openThreadFind();
+        return;
+      }
+
+      // Closed find leaves the key to the browser.
+      if ((command === "chat.findNext" || command === "chat.findPrevious") && isThreadFindActive) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (command === "chat.findNext") threadFindControlsRef.current?.next();
+        else threadFindControlsRef.current?.previous();
         return;
       }
 

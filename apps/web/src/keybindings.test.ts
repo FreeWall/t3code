@@ -270,6 +270,30 @@ describe("settle thread shortcut", () => {
   });
 });
 
+describe("thread find navigation shortcuts", () => {
+  it("steps through matches only while find is open", () => {
+    const resolve = (shiftKey: boolean, threadFindOpen: boolean) =>
+      resolveShortcutCommand(
+        event({ key: "g", metaKey: true, shiftKey }),
+        DEFAULT_RESOLVED_KEYBINDINGS,
+        { platform: "MacIntel", context: { threadFindOpen } },
+      );
+    assert.equal(resolve(false, true), "chat.findNext");
+    assert.equal(resolve(true, true), "chat.findPrevious");
+    assert.isNull(resolve(false, false));
+    assert.equal(resolve(true, false), "composer.branch");
+  });
+
+  it("leaves the terminal its own Ctrl+G", () => {
+    assert.isNull(
+      resolveShortcutCommand(event({ key: "g", ctrlKey: true }), DEFAULT_RESOLVED_KEYBINDINGS, {
+        platform: "Linux x86_64",
+        context: { threadFindOpen: true, terminalFocus: true },
+      }),
+    );
+  });
+});
+
 describe("thread undo shortcut", () => {
   it("resolves mod+z with nothing editable focused", () => {
     assert.equal(
